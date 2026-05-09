@@ -1,0 +1,22 @@
+# Flutter artifacts
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Binary artifacts
+*.so
+*.dylib
+*.dll
+
+# OS artifacts
+.DS_Store
+.metadata

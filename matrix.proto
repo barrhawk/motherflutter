@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package motherflutter;
+
+service MatrixService {
+  rpc StreamRFW(UserIntent) returns (stream RFWPayload);
+  rpc SyncContext(ContextDelta) returns (SyncResult);
+  
+  // TERMINAL UPLINK: Execute shell commands and stream output.
+  // This allows calling 'gemini-cli' directly from the UI.
+  rpc ExecuteTerminal(TerminalCommand) returns (stream TerminalOutput);
+}
+
+message TerminalCommand {
+  string command = 1;
+  string working_dir = 2;
+}
+
+message TerminalOutput {
+  string chunk = 1;
+  bool is_error = 2;
+  int32 exit_code = 3; // 0 if still running
+}
+
+message UserIntent {
+  string sector = 1;
+  string input_query = 2;
+  map<string, string> metadata = 3;
+}
+
+message RFWPayload {
+  string rfw_data = 1; // Raw RFW text/binary
+  string state_update_json = 2; // Accompanying state changes
+  bool critical_failover = 3; // If true, Gamma should prepare Delta.
+}
+
+message ContextDelta {
+  string key = 1;
+  string value_json = 2;
+  int64 timestamp = 3;
+}
+
+message SyncResult {
+  bool success = 1;
+  string message = 2;
+}
